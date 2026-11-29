@@ -4,7 +4,7 @@ kind: TemplateLock
 templates:
   - name: intents
     version: 0.0.0
-    digest: sha256:1960748c5b44719bef55ac6c630e453e7563511a0d379e3e0325fa587fc2dc79
+    digest: sha256:d967d275f1a84cc0c2fe73c4d4d1f377552a53345b706f611c3b11c53a8535d9
     source: dir:../ktiro/templates/intents
     inputs:
       ktiro:
