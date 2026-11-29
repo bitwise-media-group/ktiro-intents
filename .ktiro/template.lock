@@ -1,0 +1,34 @@
+# Written by ktiro template render and update. Do not edit by hand.
+apiVersion: ktiro.bitwisemedia.uk/v1alpha1
+kind: TemplateLock
+templates:
+  - name: intents
+    version: 0.0.0
+    digest: sha256:1960748c5b44719bef55ac6c630e453e7563511a0d379e3e0325fa587fc2dc79
+    source: dir:../ktiro/templates/intents
+    inputs:
+      ktiro:
+        version: v0.1.0
+      license:
+        holder: Bitwise Media Group Ltd.
+        spdx: MIT
+        year: 2026
+      product: ktiro
+      tenant:
+        name: bitwise-media-group
+        org: bitwise-media-group
+      toolchain:
+        ref: v4.2.0
+      valueMetric:
+        definition: Estimated hours an engineer would spend delivering the intent
+          by hand, minus the person-hours ktiro actually consumed delivering it (answering
+          interruptions, deciding gates, reviewing).
+        name: Engineering hours saved
+        source: The hand-built estimate is the definer's, made at definition and calibrated
+          against comparable work; it is not measured. Person-hours consumed are measured
+          by ktiro.
+        unit: h
+      workflows:
+        ref: v8.5.0
+        sha: 8227860743622e23d8ed2bc059841bedac2e668f
+    inputsHash: sha256:08a2d652ae2307b98d9cf49e5ca687d83c92341fe783305dc43c6a83b1815ff6
