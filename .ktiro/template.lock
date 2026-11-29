@@ -3,9 +3,13 @@ apiVersion: ktiro.bitwisemedia.uk/v1alpha1
 kind: TemplateLock
 templates:
   - name: intents
-    version: 0.0.0
-    digest: sha256:d967d275f1a84cc0c2fe73c4d4d1f377552a53345b706f611c3b11c53a8535d9
-    source: dir:../ktiro/templates/intents
+    version: 0.1.1-edge.20261129031347.g220ffbe
+    digest: sha256:cc35db0154121d71595d98f853f2b002dc7951a5788d3d5cad91c14db80f8eb1
+    source: oci://us-central1-docker.pkg.dev/o-foundation-7e43/platform/templates/intents
+    channel: edge
+    trust:
+      identityRegexp: ^https://github\.com/bitwise-media-group/ktiro/\.github/workflows/release\.yaml@refs/heads/main$
+      issuer: https://token.actions.githubusercontent.com
     inputs:
       ktiro:
         version: v0.1.0
