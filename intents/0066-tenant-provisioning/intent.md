@@ -51,6 +51,8 @@ Once this lands, a new tenant goes from nothing to agents ready in its own names
   provisioned; it is a product decision for a person.
 - Onboarding needs a GitHub App installation, a KMS key, a namespace and two repositories that a person authorises (ADR
   0005).
+- ADR 0010 moves the terraform a person applies for a tenant's keys and archive bucket to ktiro-app-manifests'
+  `modules/google`; provisioning waits for it as before.
 
 ## Out of scope
 
@@ -64,3 +66,4 @@ Once this lands, a new tenant goes from nothing to agents ready in its own names
 - ADR 0007, templates as signed OCI artifacts: https://github.com/bitwise-media-group/ktiro/blob/b2a47109bf2b88ecef269b2410358c6255742c67/docs/adr/0007-templates-as-signed-oci-artifacts.md
 - The Tenant type: https://github.com/bitwise-media-group/ktiro/blob/b2a47109bf2b88ecef269b2410358c6255742c67/api/v1alpha1/tenant_types.go
 - The tenant KMS keys in modules/google: https://github.com/bitwise-media-group/ktiro/blob/b2a47109bf2b88ecef269b2410358c6255742c67/modules/google/kms.tf
+- ADR 0010, ktiro ships as an application image: https://github.com/bitwise-media-group/ktiro/blob/main/docs/adr/0010-ktiro-ships-as-an-application-image.md

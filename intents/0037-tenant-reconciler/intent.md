@@ -8,6 +8,7 @@ product: ktiro
 author: sub_01M8JBCDBDJV0YVYHETWN78B2R
 repositories:
   - bitwise-media-group/ktiro
+  - bitwise-media-group/ktiro-app-manifests
 dependsOn: ["0035"]
 milestone: M4
 tags: [tenancy, controller, agent-runtime]
@@ -26,7 +27,7 @@ outcome:
     text: On start-up the controller runs ktiro's migrations under the advisory lock as the migrator role, and on a Tenant's first reconcile registers its slug in the tenants table.
     check: tests
   - id: O4
-    text: "`patchy build --all --dry-run` builds the ktiro-controller image beside the prototype image, and ktiro's manifests deploy it with the KTIRO_DATABASE_* contract."
+    text: "`patchy build --all --dry-run` builds the ktiro-controller image beside the prototype image, and ktiro-app-manifests' manifests deploy it with the KTIRO_DATABASE_* contract."
     check: tests
 ---
 
@@ -48,8 +49,8 @@ Once this lands, adding a Tenant resource through GitOps is enough to give a new
 
 - ADR 0002 lists `cmd/ktiro-controller` under M5. It starts in M4 because the tenant namespace is a precondition of
   running agents at all; M5 adds git sync, the lifecycle and the outbox to the same binary.
-- The controller follows the server's deployment shape: an image built by `patchy build`, a ResourceSet in ktiro's
-  manifests, and the database contract from `store.ConfigFromEnv`.
+- The controller follows the server's deployment shape: an image built by `patchy build`, a ResourceSet in
+  ktiro-app-manifests' manifests (ADR 0010), and the database contract from `store.ConfigFromEnv`.
 - The agents template expects the WorkerPool named by its `runtime.workerPool` input (`ktiro-default` for
   bitwise-media-group) in the tenant's namespace.
 
@@ -68,3 +69,4 @@ Once this lands, adding a Tenant resource through GitOps is enough to give a new
 - The first migration: https://github.com/bitwise-media-group/ktiro/blob/b2a47109bf2b88ecef269b2410358c6255742c67/migrations/00001_init.sql
 - The ktiro server's ResourceSet: https://github.com/bitwise-media-group/ktiro/blob/b2a47109bf2b88ecef269b2410358c6255742c67/manifests/common/resourceset.yaml
 - The bitwise-media-group inputs of the agents template: https://github.com/bitwise-media-group/ktiro/blob/b2a47109bf2b88ecef269b2410358c6255742c67/templates/agents/examples/bitwise-media-group.yaml
+- ADR 0010, ktiro ships as an application image: https://github.com/bitwise-media-group/ktiro/blob/main/docs/adr/0010-ktiro-ships-as-an-application-image.md

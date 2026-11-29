@@ -8,6 +8,7 @@ product: ktiro
 author: sub_01M8JBCDBDJV0YVYHETWN78B2R
 repositories:
   - bitwise-media-group/ktiro
+  - bitwise-media-group/ktiro-app-manifests
 dependsOn: ["0059"]
 milestone: M6
 tags: [auth, tenancy]
@@ -26,7 +27,7 @@ outcome:
     text: The lookup from identity to subject stores no plaintext name or email, and a shredded subject can no longer sign in.
     check: tests
   - id: O4
-    text: ktiro's manifests declare a DexClient for ktiro-server, and the API is not reachable without sign-in.
+    text: ktiro-app-manifests' manifests declare a DexClient for ktiro-server, and the API is not reachable without sign-in.
     check: tests
 ---
 
@@ -46,6 +47,7 @@ Once this lands, a person sees and acts on their own tenant's work and nothing e
 - The identity behind a subject is personal data, so it is encrypted like the profile (ADR 0006); a lookup that needs
   equality must not store it in plaintext.
 - patchy's status server has an auth and authz layer that is prior art.
+- ADR 0010 puts the DexClient with the rest of ktiro's deployment, in ktiro-app-manifests.
 
 ## Out of scope
 
@@ -57,3 +59,4 @@ Once this lands, a person sees and acts on their own tenant's work and nothing e
 - ADR 0006, application-level envelope encryption: https://github.com/bitwise-media-group/ktiro/blob/b2a47109bf2b88ecef269b2410358c6255742c67/docs/adr/0006-application-level-envelope-encryption.md
 - patchy's web auth: https://github.com/bitwise-media-group/patchy/blob/0256e1426e5fa149100079982f7445aef7920f5a/internal/web/auth
 - The first migration: https://github.com/bitwise-media-group/ktiro/blob/b2a47109bf2b88ecef269b2410358c6255742c67/migrations/00001_init.sql
+- ADR 0010, ktiro ships as an application image: https://github.com/bitwise-media-group/ktiro/blob/main/docs/adr/0010-ktiro-ships-as-an-application-image.md

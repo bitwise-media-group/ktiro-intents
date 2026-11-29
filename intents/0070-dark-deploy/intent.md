@@ -9,6 +9,7 @@ author: sub_01M8JBCDBDJV0YVYHETWN78B2R
 repositories:
   - bitwise-media-group/ktiro
   - bitwise-media-group/flux-manifests
+  - bitwise-media-group/ktiro-app-manifests
 dependsOn: ["0069", "0068"]
 milestone: M7
 tags: [delivery, canary]
@@ -45,6 +46,8 @@ Once this lands, ktiro itself ships this way.
 
 - The prototype runs Flagger when the merge set lands, before business review, with the flag off for customers
   (`ui/src/types.ts`).
+- Flagger stays a platform component in flux-manifests, because any application's repository canaries through it.
+  ktiro's own Canary belongs with its deployment in ktiro-app-manifests (ADR 0010).
 
 ## Out of scope
 
@@ -55,3 +58,4 @@ Once this lands, ktiro itself ships this way.
 - The prototype's record types: https://github.com/bitwise-media-group/ktiro/blob/b2a47109bf2b88ecef269b2410358c6255742c67/ui/src/types.ts
 - The prototype's lifecycle transitions: https://github.com/bitwise-media-group/ktiro/blob/b2a47109bf2b88ecef269b2410358c6255742c67/ui/src/store.ts
 - The gate record: https://github.com/bitwise-media-group/ktiro/blob/b2a47109bf2b88ecef269b2410358c6255742c67/docs/records/gate.md
+- ADR 0010, ktiro ships as an application image: https://github.com/bitwise-media-group/ktiro/blob/main/docs/adr/0010-ktiro-ships-as-an-application-image.md

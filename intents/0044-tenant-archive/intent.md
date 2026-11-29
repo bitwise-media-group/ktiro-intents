@@ -8,6 +8,8 @@ product: ktiro
 author: sub_01M8JBCDBDJV0YVYHETWN78B2R
 repositories:
   - bitwise-media-group/ktiro
+  - bitwise-media-group/ktiro-app-manifests
+dependsOn: ["0091"]
 milestone: M4
 tags: [archive, compliance, tenancy]
 classification:
@@ -22,7 +24,7 @@ outcome:
     text: The Tenant CRD takes an archive setting, a retention period or none, defaulting to none, and envtest proves its validation rules.
     check: tests
   - id: O3
-    text: terraform test in modules/google proves that each retained tenant gets its own bucket with a locked retention policy of its period, where ktiro's identity can create objects but cannot delete or overwrite them.
+    text: terraform test in ktiro-app-manifests' modules/google proves that each retained tenant gets its own bucket with a locked retention policy of its period, where ktiro's identity can create objects but cannot delete or overwrite them.
     check: tests
 ---
 
@@ -34,9 +36,9 @@ Some tenants must keep their HIL conversations and agent transcripts unaltered f
 nothing (ADR 0008). Port patchy's `internal/archive`, the create-only object store over GCS and S3, and add a per-tenant
 `archive` setting on the `Tenant` CRD: a retention period, or none, which is the default.
 
-Locked retention is a property of a bucket, so a retained tenant needs its own bucket. Add it to `modules/google` with a
-locked retention policy and a create-only grant for ktiro. Once this lands, a tenant can choose retention and get
-storage that no one, including ktiro and its operators, can alter before the period ends.
+Locked retention is a property of a bucket, so a retained tenant needs its own bucket. Add it to ktiro-app-manifests'
+`modules/google` with a locked retention policy and a create-only grant for ktiro. Once this lands, a tenant can choose
+retention and get storage that no one, including ktiro and its operators, can alter before the period ends.
 
 ## Context
 
@@ -45,11 +47,12 @@ storage that no one, including ktiro and its operators, can alter before the per
 - A locked retention policy cannot be shortened or removed, and a bucket cannot be deleted while it holds objects in
   retention. The module must make locking a deliberate input, and a person applies it; ADR 0008 recommends 7 years for
   tenants that need retention.
+- ADR 0010 moves ktiro's terraform to ktiro-app-manifests; the archive code and the Tenant field stay in ktiro.
 
 ## Out of scope
 
 - Writing conversations or transcripts into the archive: the seal intent.
-- S3 Object Lock buckets in modules/aws: M8.
+- S3 Object Lock buckets in ktiro-app-manifests' modules/aws: M8.
 
 ## References
 
@@ -58,3 +61,4 @@ storage that no one, including ktiro and its operators, can alter before the per
 - ADR 0008, HIL conversations in a compliance-hold archive: https://github.com/bitwise-media-group/ktiro/blob/b2a47109bf2b88ecef269b2410358c6255742c67/docs/adr/0008-hil-conversations-in-a-compliance-hold-archive.md
 - The Tenant type: https://github.com/bitwise-media-group/ktiro/blob/b2a47109bf2b88ecef269b2410358c6255742c67/api/v1alpha1/tenant_types.go
 - The tenant KMS keys in modules/google: https://github.com/bitwise-media-group/ktiro/blob/b2a47109bf2b88ecef269b2410358c6255742c67/modules/google/kms.tf
+- ADR 0010, ktiro ships as an application image: https://github.com/bitwise-media-group/ktiro/blob/main/docs/adr/0010-ktiro-ships-as-an-application-image.md

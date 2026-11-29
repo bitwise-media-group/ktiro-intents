@@ -8,7 +8,7 @@ product: ktiro
 author: sub_01M8JBCDBDJV0YVYHETWN78B2R
 repositories:
   - bitwise-media-group/ktiro
-  - bitwise-media-group/flux-manifests
+  - bitwise-media-group/ktiro-app-manifests
 dependsOn: ["0079", "0043"]
 milestone: M8
 tags: [agent-runtime, gate, eks]
@@ -39,9 +39,12 @@ record the results beside GKE's.
 
 - There is no official kagent EKS guide; check the cluster's mutating webhooks before installing Substrate (criterion
   10).
+- The runtime installs from ktiro-app-manifests' EKS overlay (ADR 0010), not from flux-manifests; the evidence
+  stays in ktiro.
 
 ## References
 
 - patchy's agent runtime decision record: https://github.com/bitwise-media-group/patchy/blob/0256e1426e5fa149100079982f7445aef7920f5a/docs/concepts/agent-runtime.md
 - patchy's kagent proof-of-concept runbook: https://github.com/bitwise-media-group/patchy/blob/0256e1426e5fa149100079982f7445aef7920f5a/hack/kagent-poc/README.md
 - ADR 0001, ktiro replaces patchy: https://github.com/bitwise-media-group/ktiro/blob/b2a47109bf2b88ecef269b2410358c6255742c67/docs/adr/0001-ktiro-replaces-patchy.md
+- ADR 0010, ktiro ships as an application image: https://github.com/bitwise-media-group/ktiro/blob/main/docs/adr/0010-ktiro-ships-as-an-application-image.md

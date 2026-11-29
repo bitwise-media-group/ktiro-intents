@@ -8,7 +8,7 @@ product: ktiro
 author: sub_01M8JBCDBDJV0YVYHETWN78B2R
 repositories:
   - bitwise-media-group/ktiro
-  - bitwise-media-group/flux-manifests
+  - bitwise-media-group/ktiro-app-manifests
 dependsOn: ["0055"]
 milestone: M7
 tags: [delivery, flags]
@@ -39,6 +39,8 @@ the engineering and review agents to guard new behaviour with that flag through 
 ## Context
 
 - A ramp changes flag state often; where that state lives follows the data placement rule (ADR 0004).
+- flagd serves only ktiro's tenants, so by ADR 0010 it ships with ktiro in ktiro-app-manifests, not as a platform
+  component.
 
 ## Out of scope
 
@@ -50,3 +52,4 @@ the engineering and review agents to guard new behaviour with that flag through 
 - The prototype's record types: https://github.com/bitwise-media-group/ktiro/blob/b2a47109bf2b88ecef269b2410358c6255742c67/ui/src/types.ts
 - ADR 0004, PostgreSQL for runtime state: https://github.com/bitwise-media-group/ktiro/blob/b2a47109bf2b88ecef269b2410358c6255742c67/docs/adr/0004-postgresql-runtime-state-minimal-crds.md
 - The go-service skill: https://github.com/bitwise-media-group/ktiro/blob/b2a47109bf2b88ecef269b2410358c6255742c67/templates/agents/files/skills/go-service/SKILL.md
+- ADR 0010, ktiro ships as an application image: https://github.com/bitwise-media-group/ktiro/blob/main/docs/adr/0010-ktiro-ships-as-an-application-image.md

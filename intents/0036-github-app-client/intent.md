@@ -8,6 +8,8 @@ product: ktiro
 author: sub_01M8JBCDBDJV0YVYHETWN78B2R
 repositories:
   - bitwise-media-group/ktiro
+  - bitwise-media-group/ktiro-app-manifests
+dependsOn: ["0091"]
 milestone: M4
 tags: [forge, github]
 classification:
@@ -25,7 +27,7 @@ outcome:
     text: Primary and secondary rate-limit responses back off and retry as they do in patchy, under the ported rate-limit tests.
     check: tests
   - id: O4
-    text: The App's private key is read only from a mounted file, never from an environment variable or flag, and never appears in logs or errors; terraform test proves modules/google creates its Secret Manager container.
+    text: The App's private key is read only from a mounted file, never from an environment variable or flag, and never appears in logs or errors; terraform test proves ktiro-app-manifests' modules/google creates its Secret Manager container.
     check: tests
 ---
 
@@ -49,6 +51,8 @@ short-lived installation token, and nothing else.
   organisation.
 - Like the KMS keys and database passwords, the App key's container is created by terraform and its version is added out
   of band, so the key never touches terraform state.
+- ADR 0010 moves `modules/google` and the manifests that mount the key into ktiro-app-manifests; the client stays in
+  ktiro.
 
 ## Out of scope
 
@@ -64,3 +68,4 @@ short-lived installation token, and nothing else.
 - ADR 0005, multi-tenancy from day one: https://github.com/bitwise-media-group/ktiro/blob/b2a47109bf2b88ecef269b2410358c6255742c67/docs/adr/0005-multi-tenancy-from-day-one.md
 - The Tenant type: https://github.com/bitwise-media-group/ktiro/blob/b2a47109bf2b88ecef269b2410358c6255742c67/api/v1alpha1/tenant_types.go
 - The database secrets and backup bucket in modules/google: https://github.com/bitwise-media-group/ktiro/blob/b2a47109bf2b88ecef269b2410358c6255742c67/modules/google/database.tf
+- ADR 0010, ktiro ships as an application image: https://github.com/bitwise-media-group/ktiro/blob/main/docs/adr/0010-ktiro-ships-as-an-application-image.md
