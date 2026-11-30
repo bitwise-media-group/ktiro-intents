@@ -23,7 +23,7 @@ outcome:
     text: The manifests render the runtime's releases and dry-run apply them against their CRDs and the Gateway API v1.6.2 CRDs that GKE 1.37 installs, with each chart held to one minor (agentgateway 1.7.x, kagent 1.0.x, Substrate 1.0.x).
     check: tests
   - id: O3
-    text: kagent and Substrate each read one database reference (host, port, name, sslmode, root CA and a password Secret) that points at their own database in ktiro's CloudNativePG cluster, their values name no CloudNativePG type, and no copy of the database CA's private key reaches their namespaces.
+    text: kagent and Substrate each read one database reference (host, port, name, sslmode, root CA and a client certificate Secret) that points at their own database in ktiro's CloudNativePG cluster, they log in by client certificate with no password anywhere, their values name no CloudNativePG type, and no copy of the database CA's private key reaches their namespaces.
     check: tests
   - id: O4
     text: kagent installs with no default ModelConfig and no provider key Secret, and with a session idle TTL of at least 48 hours.
@@ -71,9 +71,19 @@ Once this lands, a cluster that installs ktiro can host its agent gateway and it
   as `provider: none`; the mirror's signature is their first provenance.
 - Substrate's GCS snapshots need a bucket and a Google service account its API server impersonates, created in
   ktiro-app-manifests' `modules/google` beside the database's backup bucket.
-- Distributing the database CA: `Secret/ktiro-db-ca` holds the CA's private key beside `ca.crt`, so it can't be copied
-  to kagent's and Substrate's namespaces. Their password Secrets come from the same Secret Manager containers through
-  syncs in their own namespaces.
+- Logins are client certificates (ktiro ADR 0004, amended 2026-11-30). cert-manager owns the database CA in the `ktiro`
+  namespace and issues one client certificate per login there, whose Secret (the client's key, `tls.crt` and `ca.crt`)
+  is copied whole into the client's namespace. The CA's key stays in `ktiro`, and `ca.crt` arrives with the
+  certificate, so nothing else distributes the CA. Neither chart mounts a client certificate for the Substrate API
+  server, so its HelmRelease adds one with a post-renderer.
+- kagent and Substrate each expect NOLOGIN `<name>_owner` and `<name>_readwrite` group roles, a schema owned by the owner
+  role, and `ALTER DEFAULT PRIVILEGES` grants for the read/write role, which CloudNativePG can't declare. One login
+  per component, a member of both roles, keeps one reference each; the grants run once as that login, before the
+  component starts.
+- Substrate's chart references key material only `ate-setup` creates: three CA pools in
+  `podcertificate-controller-system`, and the actor JWT pool, actor CA pool and certificates, egress MITM CA pool and
+  API authentication ConfigMap in `ate-system`. A bootstrap Job built on upstream's own tooling creates whichever are
+  missing, in-cluster, and never overwrites them, so no key is in git or terraform state.
 - Criterion 6 of the decision record needs a 24-hour suspend, so kagent's `config.sessions.idleTtl` must be `0s` or at
   least 48 hours; the chart's default, `604800s`, already is. Criterion 10 checks the cluster's mutating webhooks
   (kagent#3196), which include Kyverno's on the platform clusters.
