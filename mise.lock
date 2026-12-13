@@ -13,19 +13,7 @@ url = "https://github.com/bitwise-media-group/ktiro/releases/download/v0.1.1/kti
 url_api = "https://api.github.com/repos/bitwise-media-group/ktiro/releases/assets/807091927"
 provenance = "github-attestations"
 
-[tools."github:bitwise-media-group/ktiro"."platforms.linux-arm64-musl"]
-checksum = "sha256:cfa46a7788c0e2b5483234831106478593ac1bad29cb5415c7f59ac4ffe81db9"
-url = "https://github.com/bitwise-media-group/ktiro/releases/download/v0.1.1/ktiro_0.1.1_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/bitwise-media-group/ktiro/releases/assets/807091927"
-provenance = "github-attestations"
-
 [tools."github:bitwise-media-group/ktiro"."platforms.linux-x64"]
-checksum = "sha256:d1478917dc74b56c34464902ee536416a3911bac41a64f90743d92b5d10a151a"
-url = "https://github.com/bitwise-media-group/ktiro/releases/download/v0.1.1/ktiro_0.1.1_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/bitwise-media-group/ktiro/releases/assets/807091971"
-provenance = "github-attestations"
-
-[tools."github:bitwise-media-group/ktiro"."platforms.linux-x64-musl"]
 checksum = "sha256:d1478917dc74b56c34464902ee536416a3911bac41a64f90743d92b5d10a151a"
 url = "https://github.com/bitwise-media-group/ktiro/releases/download/v0.1.1/ktiro_0.1.1_linux_amd64.tar.gz"
 url_api = "https://api.github.com/repos/bitwise-media-group/ktiro/releases/assets/807091971"
